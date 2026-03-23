@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+   <style>
+  /* Animações leves */
+  .section {
+    opacity: 0;
+    transition: opacity 0.4s ease-in-out;
+  }
+  
+  .section.active {
+    opacity: 1;
+  }
+  
+  tr.new-row {
+    animation: fadeInRow 0.6s ease-out;
+  }
+  
+  @keyframes fadeInRow {
+    from { opacity: 0; transform: translateY(10px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  </style> 
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Controle de Vendas</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <h1> Controle de Vendas</h1>
+  <p>Sistema de controle de vendas da Barralouis</p>
+</header>
+
+<nav>
+  <button onclick="showSection('dashboard')"> Pagina principal</button>
+  <button onclick="showSection('vendas')"> Todas as Vendas</button>
+  <button onclick="openNewSaleModal()" class="btn-primary"> Nova Venda</button>
+</nav>
+
+<main>
+
+  <!-- Dashboard -->
+  <section id="dashboard-section" class="section active">
+    <h2>Dashboard - Resumo Geral</h2>
+
+    <div class="dashboard-grid">
+      <div class="card">
+        <h3>Total de Vendas</h3>
+        <p id="total-vendas" class="big-number">0</p>
+      </div>
+      <div class="card">
+        <h3>Faturamento Total</h3>
+        <p id="faturamento-total" class="big-number">R$ 0,00</p>
+      </div>
+      <div class="card">
+        <h3>Pedidos Pendentes</h3>
+        <p id="pendentes-count" class="big-number">0</p>
+      </div>
+      <div class="card">
+        <h3>Pedidos Entregues</h3>
+        <p id="entregues-count" class="big-number">0</p>
+      </div>
+    </div>
+
+    <div class="status-summary">
+      <h3>Quantidade por Status</h3>
+      <div id="status-counts"></div>
+    </div>
+  </section>
+
+  <!-- Lista de vendas -->
+  <section id="vendas-section" class="section">
+    <h2>Lista de Vendas</h2>
+
+    <div class="filters">
+      <input type="text" id="search-cliente" placeholder="🔍 Buscar por nome do cliente...">
+      <select id="filter-status">
+        <option value="">Todos os status</option>
+        <option value="pendente">Pendente</option>
+        <option value="em preparo">Em Preparo</option>
+        <option value="entregue">Entregue</option>
+        <option value="cancelado">Cancelado</option>
+      </select>
+      <select id="sort-order">
+        <option value="desc">Mais recente primeiro</option>
+        <option value="asc">Mais antigo primeiro</option>
+      </select>
+    </div>
+
+    <table id="vendas-table">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Cliente</th>
+          <th>Descrição</th>
+          <th>Valor</th>
+          <th>Data da Venda</th>
+          <th>Data de Entrega</th>
+          <th>Status</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+</main>
+
+<!-- Modal -->
+<div id="sale-modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">×</span>
+    <h2 id="modal-title">Nova Venda</h2>
+
+    <form id="sale-form">
+      <input type="hidden" id="sale-id">
+
+      <label for="cliente">Nome do Cliente *</label>
+      <input type="text" id="cliente" required>
+
+      <label for="descricao">Descrição do Pedido / Produto *</label>
+      <textarea id="descricao" rows="3" required></textarea>
+
+      <label for="valor">Valor da Venda (R$) *</label>
+      <input type="number" id="valor" step="0.01" min="0.01" required>
+
+      <label for="data-entrega">Data de Entrega (opcional)</label>
+      <input type="date" id="data-entrega">
+
+      <label for="status">Status da Venda</label>
+      <select id="status">
+        <option value="pendente">Pendente</option>
+        <option value="em preparo">Em Preparo</option>
+        <option value="entregue">Entregue</option>
+        <option value="cancelado">Cancelado</option>
+      </select>
+
+      <div class="modal-buttons">
+        <button type="button" onclick="closeModal()" class="btn-secondary">Cancelar</button>
+        <button type="submit" class="btn-primary">Salvar Venda</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer>
+  <p>Prototipo de controle de vendas - Barralouis</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
